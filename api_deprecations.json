@@ -490,7 +490,26 @@
   },
   "1.31": {
     "deleted": [],
-    "deprecated": []
+    "deprecated": [
+      {
+        "kind": "ValidatingAdmissionPolicy",
+        "group": "admissionregistration.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.31",
+        "replacement_group": "admissionregistration.k8s.io",
+        "replacement_version": "v1",
+        "description": "admissionregistration.k8s.io/v1beta1 ValidatingAdmissionPolicy deprecated. Migrate to v1 (available since v1.30). Removed in v1.34."
+      },
+      {
+        "kind": "ValidatingAdmissionPolicyBinding",
+        "group": "admissionregistration.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.31",
+        "replacement_group": "admissionregistration.k8s.io",
+        "replacement_version": "v1",
+        "description": "admissionregistration.k8s.io/v1beta1 ValidatingAdmissionPolicyBinding deprecated. Migrate to v1 (available since v1.30). Removed in v1.34."
+      }
+    ]
   },
   "1.32": {
     "deleted": [
@@ -515,7 +534,17 @@
         "description": "flowcontrol.apiserver.k8s.io/v1beta3 PriorityLevelConfiguration removed. Migrate to v1 (available since v1.29)."
       }
     ],
-    "deprecated": []
+    "deprecated": [
+      {
+        "kind": "VolumeAttributesClass",
+        "group": "storage.k8s.io",
+        "version": "v1alpha1",
+        "deprecated_version": "1.32",
+        "replacement_group": "storage.k8s.io",
+        "replacement_version": "v1",
+        "description": "storage.k8s.io/v1alpha1 VolumeAttributesClass deprecated. Migrate to v1 (available since v1.34). Removed in v1.35."
+      }
+    ]
   },
   "1.33": {
     "deleted": [],
@@ -537,7 +566,7 @@
         "deprecated_version": "1.33",
         "replacement_group": "resource.k8s.io",
         "replacement_version": "v1",
-        "description": "resource.k8s.io/v1beta1 DeviceClass deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Still available in v1.36."
+        "description": "resource.k8s.io/v1beta1 DeviceClass deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Removed in v1.38."
       },
       {
         "kind": "ResourceClaim",
@@ -546,7 +575,7 @@
         "deprecated_version": "1.33",
         "replacement_group": "resource.k8s.io",
         "replacement_version": "v1",
-        "description": "resource.k8s.io/v1beta1 ResourceClaim deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Still available in v1.36."
+        "description": "resource.k8s.io/v1beta1 ResourceClaim deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Removed in v1.38."
       },
       {
         "kind": "ResourceClaimTemplate",
@@ -555,7 +584,7 @@
         "deprecated_version": "1.33",
         "replacement_group": "resource.k8s.io",
         "replacement_version": "v1",
-        "description": "resource.k8s.io/v1beta1 ResourceClaimTemplate deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Still available in v1.36."
+        "description": "resource.k8s.io/v1beta1 ResourceClaimTemplate deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Removed in v1.38."
       },
       {
         "kind": "ResourceSlice",
@@ -564,7 +593,16 @@
         "deprecated_version": "1.33",
         "replacement_group": "resource.k8s.io",
         "replacement_version": "v1",
-        "description": "resource.k8s.io/v1beta1 ResourceSlice deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Still available in v1.36."
+        "description": "resource.k8s.io/v1beta1 ResourceSlice deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Removed in v1.38."
+      },
+      {
+        "kind": "StorageVersionMigration",
+        "group": "storagemigration.k8s.io",
+        "version": "v1alpha1",
+        "deprecated_version": "1.33",
+        "replacement_group": "storagemigration.k8s.io",
+        "replacement_version": "v1beta1",
+        "description": "storagemigration.k8s.io/v1alpha1 StorageVersionMigration deprecated. Delete v1alpha1 objects before upgrading. v1beta1 available since v1.35. Removed in v1.35."
       }
     ]
   },
@@ -605,9 +643,66 @@
         "replacement_group": "resource.k8s.io",
         "replacement_version": "v1",
         "description": "resource.k8s.io/v1alpha3 ResourceSlice removed. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Delete objects stored by v1.31 or older before upgrading."
+      },
+      {
+        "kind": "ValidatingAdmissionPolicy",
+        "group": "admissionregistration.k8s.io",
+        "version": "v1beta1",
+        "deleted_version": "1.34",
+        "deprecated_version": "1.31",
+        "replacement_group": "admissionregistration.k8s.io",
+        "replacement_version": "v1",
+        "description": "Beta ValidatingAdmissionPolicy removed. Migrate to v1 (available since v1.30)."
+      },
+      {
+        "kind": "ValidatingAdmissionPolicyBinding",
+        "group": "admissionregistration.k8s.io",
+        "version": "v1beta1",
+        "deleted_version": "1.34",
+        "deprecated_version": "1.31",
+        "replacement_group": "admissionregistration.k8s.io",
+        "replacement_version": "v1",
+        "description": "Beta ValidatingAdmissionPolicyBinding removed. Migrate to v1 (available since v1.30)."
       }
     ],
-    "deprecated": []
+    "deprecated": [
+      {
+        "kind": "ClusterTrustBundle",
+        "group": "certificates.k8s.io",
+        "version": "v1alpha1",
+        "deprecated_version": "1.34",
+        "replacement_group": "certificates.k8s.io",
+        "replacement_version": "v1",
+        "description": "certificates.k8s.io/v1alpha1 ClusterTrustBundle deprecated. Migrate to v1 (available since v1.37), or to v1beta1 on v1.33 to v1.36. Removed in v1.37."
+      },
+      {
+        "kind": "IPAddress",
+        "group": "networking.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.34",
+        "replacement_group": "networking.k8s.io",
+        "replacement_version": "v1",
+        "description": "networking.k8s.io/v1beta1 IPAddress deprecated. Migrate to v1 (available since v1.33). Removed in v1.37."
+      },
+      {
+        "kind": "ServiceCIDR",
+        "group": "networking.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.34",
+        "replacement_group": "networking.k8s.io",
+        "replacement_version": "v1",
+        "description": "networking.k8s.io/v1beta1 ServiceCIDR deprecated. Migrate to v1 (available since v1.33). Removed in v1.37."
+      },
+      {
+        "kind": "VolumeAttributesClass",
+        "group": "storage.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.34",
+        "replacement_group": "storage.k8s.io",
+        "replacement_version": "v1",
+        "description": "storage.k8s.io/v1beta1 VolumeAttributesClass deprecated. Migrate to v1 (available since v1.34). Removed in v1.37."
+      }
+    ]
   },
   "1.35": {
     "deleted": [
@@ -630,9 +725,46 @@
         "replacement_group": "storage.k8s.io",
         "replacement_version": "v1",
         "description": "Alpha VolumeAttributesClass removed. Migrate to v1 (available since v1.34)."
+      },
+      {
+        "kind": "PodCertificateRequest",
+        "group": "certificates.k8s.io",
+        "version": "v1alpha1",
+        "deleted_version": "1.35",
+        "replacement_group": "certificates.k8s.io",
+        "replacement_version": "v1beta1",
+        "description": "Alpha PodCertificateRequest removed. v1beta1 available since v1.35."
       }
     ],
-    "deprecated": []
+    "deprecated": [
+      {
+        "kind": "MutatingAdmissionPolicy",
+        "group": "admissionregistration.k8s.io",
+        "version": "v1alpha1",
+        "deprecated_version": "1.35",
+        "replacement_group": "admissionregistration.k8s.io",
+        "replacement_version": "v1",
+        "description": "admissionregistration.k8s.io/v1alpha1 MutatingAdmissionPolicy deprecated. Migrate to v1 (available since v1.36), or to v1beta1 on v1.34 and v1.35."
+      },
+      {
+        "kind": "MutatingAdmissionPolicyBinding",
+        "group": "admissionregistration.k8s.io",
+        "version": "v1alpha1",
+        "deprecated_version": "1.35",
+        "replacement_group": "admissionregistration.k8s.io",
+        "replacement_version": "v1",
+        "description": "admissionregistration.k8s.io/v1alpha1 MutatingAdmissionPolicyBinding deprecated. Migrate to v1 (available since v1.36), or to v1beta1 on v1.34 and v1.35."
+      },
+      {
+        "kind": "LeaseCandidate",
+        "group": "coordination.k8s.io",
+        "version": "v1alpha2",
+        "deprecated_version": "1.35",
+        "replacement_group": "coordination.k8s.io",
+        "replacement_version": "v1beta1",
+        "description": "coordination.k8s.io/v1alpha2 LeaseCandidate deprecated. v1beta1 available since v1.33."
+      }
+    ]
   },
   "1.36": {
     "deleted": [
@@ -644,6 +776,213 @@
         "replacement_group": "scheduling.k8s.io",
         "replacement_version": "v1alpha2",
         "description": "scheduling.k8s.io/v1alpha1 Workload removed. Replaced by v1alpha2 Workload and PodGroup (available since v1.36)."
+      }
+    ],
+    "deprecated": [
+      {
+        "kind": "LeaseCandidate",
+        "group": "coordination.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.36",
+        "description": "coordination.k8s.io/v1beta1 LeaseCandidate deprecated. No newer version is available yet. Removal planned for v1.39."
+      },
+      {
+        "kind": "DeviceTaintRule",
+        "group": "resource.k8s.io",
+        "version": "v1alpha3",
+        "deprecated_version": "1.36",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1beta2",
+        "description": "resource.k8s.io/v1alpha3 DeviceTaintRule deprecated. v1beta2 available since v1.36, v1 since v1.37."
+      },
+      {
+        "kind": "DeviceClass",
+        "group": "resource.k8s.io",
+        "version": "v1beta2",
+        "deprecated_version": "1.36",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta2 DeviceClass deprecated. v1 available since v1.34. Removal planned for v1.39."
+      },
+      {
+        "kind": "ResourceClaim",
+        "group": "resource.k8s.io",
+        "version": "v1beta2",
+        "deprecated_version": "1.36",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta2 ResourceClaim deprecated. v1 available since v1.34. Removal planned for v1.39."
+      },
+      {
+        "kind": "ResourceClaimTemplate",
+        "group": "resource.k8s.io",
+        "version": "v1beta2",
+        "deprecated_version": "1.36",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta2 ResourceClaimTemplate deprecated. v1 available since v1.34. Removal planned for v1.39."
+      },
+      {
+        "kind": "ResourceSlice",
+        "group": "resource.k8s.io",
+        "version": "v1beta2",
+        "deprecated_version": "1.36",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta2 ResourceSlice deprecated. v1 available since v1.34. Removal planned for v1.39."
+      }
+    ]
+  },
+  "1.37": {
+    "deleted": [
+      {
+        "kind": "ClusterTrustBundle",
+        "group": "certificates.k8s.io",
+        "version": "v1alpha1",
+        "deleted_version": "1.37",
+        "deprecated_version": "1.34",
+        "replacement_group": "certificates.k8s.io",
+        "replacement_version": "v1",
+        "description": "Alpha ClusterTrustBundle removed. Migrate to v1 (available since v1.37), or to v1beta1 on v1.33 to v1.36."
+      },
+      {
+        "kind": "IPAddress",
+        "group": "networking.k8s.io",
+        "version": "v1beta1",
+        "deleted_version": "1.37",
+        "deprecated_version": "1.34",
+        "replacement_group": "networking.k8s.io",
+        "replacement_version": "v1",
+        "description": "Beta IPAddress removed. Migrate to v1 (available since v1.33)."
+      },
+      {
+        "kind": "ServiceCIDR",
+        "group": "networking.k8s.io",
+        "version": "v1beta1",
+        "deleted_version": "1.37",
+        "deprecated_version": "1.34",
+        "replacement_group": "networking.k8s.io",
+        "replacement_version": "v1",
+        "description": "Beta ServiceCIDR removed. Migrate to v1 (available since v1.33)."
+      },
+      {
+        "kind": "PodGroup",
+        "group": "scheduling.k8s.io",
+        "version": "v1alpha2",
+        "deleted_version": "1.37",
+        "replacement_group": "scheduling.k8s.io",
+        "replacement_version": "v1beta1",
+        "description": "scheduling.k8s.io/v1alpha2 PodGroup removed. Delete v1alpha2 objects before upgrading. v1beta1 available since v1.37."
+      },
+      {
+        "kind": "Workload",
+        "group": "scheduling.k8s.io",
+        "version": "v1alpha2",
+        "deleted_version": "1.37",
+        "replacement_group": "scheduling.k8s.io",
+        "replacement_version": "v1beta1",
+        "description": "scheduling.k8s.io/v1alpha2 Workload removed. Delete v1alpha2 objects before upgrading. v1beta1 available since v1.37."
+      },
+      {
+        "kind": "VolumeAttributesClass",
+        "group": "storage.k8s.io",
+        "version": "v1beta1",
+        "deleted_version": "1.37",
+        "deprecated_version": "1.34",
+        "replacement_group": "storage.k8s.io",
+        "replacement_version": "v1",
+        "description": "Beta VolumeAttributesClass removed. Migrate to v1 (available since v1.34)."
+      }
+    ],
+    "deprecated": [
+      {
+        "kind": "MutatingAdmissionPolicy",
+        "group": "admissionregistration.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.37",
+        "replacement_group": "admissionregistration.k8s.io",
+        "replacement_version": "v1",
+        "description": "admissionregistration.k8s.io/v1beta1 MutatingAdmissionPolicy deprecated. v1 available since v1.36. Removal planned for v1.40."
+      },
+      {
+        "kind": "MutatingAdmissionPolicyBinding",
+        "group": "admissionregistration.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.37",
+        "replacement_group": "admissionregistration.k8s.io",
+        "replacement_version": "v1",
+        "description": "admissionregistration.k8s.io/v1beta1 MutatingAdmissionPolicyBinding deprecated. v1 available since v1.36. Removal planned for v1.40."
+      },
+      {
+        "kind": "ClusterTrustBundle",
+        "group": "certificates.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.37",
+        "replacement_group": "certificates.k8s.io",
+        "replacement_version": "v1",
+        "description": "certificates.k8s.io/v1beta1 ClusterTrustBundle deprecated. v1 available since v1.37. Removal planned for v1.40."
+      },
+      {
+        "kind": "PodCertificateRequest",
+        "group": "certificates.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.37",
+        "replacement_group": "certificates.k8s.io",
+        "replacement_version": "v1",
+        "description": "certificates.k8s.io/v1beta1 PodCertificateRequest deprecated. v1 available since v1.37. Removal planned for v1.40."
+      },
+      {
+        "kind": "StorageVersionMigration",
+        "group": "storagemigration.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.37",
+        "replacement_group": "storagemigration.k8s.io",
+        "replacement_version": "v1",
+        "description": "storagemigration.k8s.io/v1beta1 StorageVersionMigration deprecated. v1 available since v1.37. Removal planned for v1.40."
+      }
+    ]
+  },
+  "1.38": {
+    "deleted": [
+      {
+        "kind": "DeviceClass",
+        "group": "resource.k8s.io",
+        "version": "v1beta1",
+        "deleted_version": "1.38",
+        "deprecated_version": "1.33",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta1 DeviceClass removed. Migrate to v1 (available since v1.34)."
+      },
+      {
+        "kind": "ResourceClaim",
+        "group": "resource.k8s.io",
+        "version": "v1beta1",
+        "deleted_version": "1.38",
+        "deprecated_version": "1.33",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta1 ResourceClaim removed. Migrate to v1 (available since v1.34)."
+      },
+      {
+        "kind": "ResourceClaimTemplate",
+        "group": "resource.k8s.io",
+        "version": "v1beta1",
+        "deleted_version": "1.38",
+        "deprecated_version": "1.33",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta1 ResourceClaimTemplate removed. Migrate to v1 (available since v1.34)."
+      },
+      {
+        "kind": "ResourceSlice",
+        "group": "resource.k8s.io",
+        "version": "v1beta1",
+        "deleted_version": "1.38",
+        "deprecated_version": "1.33",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta1 ResourceSlice removed. Migrate to v1 (available since v1.34)."
       }
     ],
     "deprecated": []
