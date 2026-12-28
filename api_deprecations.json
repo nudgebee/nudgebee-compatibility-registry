@@ -1,4 +1,16 @@
 {
+  "1.19": {
+    "deleted": [],
+    "deprecated": [
+      {
+        "kind": "ComponentStatus",
+        "group": "",
+        "version": "v1",
+        "deprecated_version": "1.19",
+        "description": "v1 ComponentStatus deprecated, with no replacement API. Check the health endpoints of etcd, kube-scheduler and kube-controller-manager directly."
+      }
+    ]
+  },
   "1.22": {
     "deleted": [
       {
@@ -507,10 +519,133 @@
   },
   "1.33": {
     "deleted": [],
-    "deprecated": []
+    "deprecated": [
+      {
+        "kind": "Endpoints",
+        "group": "",
+        "version": "v1",
+        "deprecated_version": "1.33",
+        "replacement_group": "discovery.k8s.io",
+        "replacement_version": "v1",
+        "replacement_kind": "EndpointSlice",
+        "description": "v1 Endpoints deprecated but still fully supported; Kubernetes does not plan to remove it. Use discovery.k8s.io/v1 EndpointSlice (available since v1.21)."
+      },
+      {
+        "kind": "DeviceClass",
+        "group": "resource.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.33",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta1 DeviceClass deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Still available in v1.36."
+      },
+      {
+        "kind": "ResourceClaim",
+        "group": "resource.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.33",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta1 ResourceClaim deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Still available in v1.36."
+      },
+      {
+        "kind": "ResourceClaimTemplate",
+        "group": "resource.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.33",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta1 ResourceClaimTemplate deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Still available in v1.36."
+      },
+      {
+        "kind": "ResourceSlice",
+        "group": "resource.k8s.io",
+        "version": "v1beta1",
+        "deprecated_version": "1.33",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1beta1 ResourceSlice deprecated. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Still available in v1.36."
+      }
+    ]
   },
   "1.34": {
-    "deleted": [],
+    "deleted": [
+      {
+        "kind": "DeviceClass",
+        "group": "resource.k8s.io",
+        "version": "v1alpha3",
+        "deleted_version": "1.34",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1alpha3 DeviceClass removed. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Delete objects stored by v1.31 or older before upgrading."
+      },
+      {
+        "kind": "ResourceClaim",
+        "group": "resource.k8s.io",
+        "version": "v1alpha3",
+        "deleted_version": "1.34",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1alpha3 ResourceClaim removed. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Delete objects stored by v1.31 or older before upgrading."
+      },
+      {
+        "kind": "ResourceClaimTemplate",
+        "group": "resource.k8s.io",
+        "version": "v1alpha3",
+        "deleted_version": "1.34",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1alpha3 ResourceClaimTemplate removed. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Delete objects stored by v1.31 or older before upgrading."
+      },
+      {
+        "kind": "ResourceSlice",
+        "group": "resource.k8s.io",
+        "version": "v1alpha3",
+        "deleted_version": "1.34",
+        "replacement_group": "resource.k8s.io",
+        "replacement_version": "v1",
+        "description": "resource.k8s.io/v1alpha3 ResourceSlice removed. Migrate to v1 (available since v1.34), or to v1beta2 on v1.33. Delete objects stored by v1.31 or older before upgrading."
+      }
+    ],
+    "deprecated": []
+  },
+  "1.35": {
+    "deleted": [
+      {
+        "kind": "StorageVersionMigration",
+        "group": "storagemigration.k8s.io",
+        "version": "v1alpha1",
+        "deleted_version": "1.35",
+        "deprecated_version": "1.33",
+        "replacement_group": "storagemigration.k8s.io",
+        "replacement_version": "v1beta1",
+        "description": "Alpha StorageVersionMigration removed. Delete v1alpha1 objects before upgrading. v1beta1 available since v1.35."
+      },
+      {
+        "kind": "VolumeAttributesClass",
+        "group": "storage.k8s.io",
+        "version": "v1alpha1",
+        "deleted_version": "1.35",
+        "deprecated_version": "1.32",
+        "replacement_group": "storage.k8s.io",
+        "replacement_version": "v1",
+        "description": "Alpha VolumeAttributesClass removed. Migrate to v1 (available since v1.34)."
+      }
+    ],
+    "deprecated": []
+  },
+  "1.36": {
+    "deleted": [
+      {
+        "kind": "Workload",
+        "group": "scheduling.k8s.io",
+        "version": "v1alpha1",
+        "deleted_version": "1.36",
+        "replacement_group": "scheduling.k8s.io",
+        "replacement_version": "v1alpha2",
+        "description": "scheduling.k8s.io/v1alpha1 Workload removed. Replaced by v1alpha2 Workload and PodGroup (available since v1.36)."
+      }
+    ],
     "deprecated": []
   }
 }
