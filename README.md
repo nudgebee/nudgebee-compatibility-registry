@@ -145,17 +145,41 @@ data should produce a byte-identical file.
 
 ## Refreshing `api_deprecations.json`
 
-This file is curated by hand against the upstream
-[Kubernetes deprecation guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/)
-and version-specific deprecation pages (e.g.
-`https://v1-34.docs.kubernetes.io/docs/reference/using-api/deprecation-guide/`).
+[`scripts/api_deprecations.py`](scripts/api_deprecations.py) works out the
+entries from the Kubernetes source and compares them with the file. It needs
+Python 3.9+ and git, and takes under a minute.
 
 When a new Kubernetes minor is released:
 
-1. Open the version-specific deprecation guide for that minor.
-2. Add an entry under the new key in `api_deprecations.json`. Use empty
-   `deleted` / `deprecated` arrays if the release removes / deprecates nothing.
-3. Keep `deprecated` and `deleted` separate — they are read as distinct lists.
+1. See what would change: `python3 scripts/api_deprecations.py`. It exits with 1
+   if there are differences.
+2. Apply it: `python3 scripts/api_deprecations.py --write`.
+3. Read the diff and improve the new descriptions where a migration note would
+   help. Later runs keep your wording and only correct the planned removal in it.
+   If an entry gets a new replacement or moves to another version, the script
+   writes new text and prints the old text, so you can carry it over.
+
+**Where the facts come from**
+
+| Fact | Source, on each `release-1.X` branch of `kubernetes/kubernetes` |
+|---|---|
+| Removed in | `api/discovery`: the first release whose API server no longer serves it |
+| Deprecated in, planned removal | the lifecycle markers in `zz_generated.prerelease-lifecycle.go`, from the newest release that still has the kind |
+| Replacement | the most stable newer version served in the release that removes it, or deprecates it if it isn't removed yet (if there was none, the newest release); or the marker's replacement if that is more stable or another kind |
+| Anything these don't have | the `MANUAL` list in the script, with a source for each fact |
+
+**Conventions**
+
+- An API deprecated in 1.22 or later and then removed is listed under both
+  versions. One deprecated before 1.22 is listed only under its removal.
+- `deleted_version` is only set once a release has removed the API. A planned
+  removal goes in the description.
+- Kinds that are never stored, such as `SelfSubjectReview`, are left out.
+- APIs removed in 1.32 or earlier were added by hand from the
+  [deprecation guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/).
+  The script leaves them as they are.
+
+If you change the script, run its tests: `python3 -m unittest discover scripts`.
 
 ## Contributing
 
